@@ -43,16 +43,28 @@ public class UserByCreationDate {
 }
 ```
 The @CassandraRepository will have to provides a method with an Object and a class type as argument so it can be found the mapper that correspond to. or pass the object and find by .class the corresponding mapper.
+the mapper will create an statement and then create a batch to execute it.
+The code will look like this:
+```java
+MappingManager mappingManager = new MappingManager(session);
+Mapper<Pojo> mapper = mappingManager.mapper(Pojo.class);
+Pojo pojo = new Pojo();
+Statement statement = mapper.saveQuery(pojo);
 
+BatchStatement batchStatement = new BatchStatement();
+batchStatement.add(statement);
+        
+session.execute(batchStatement);
+```
 pros:
 - use of cassandra annotations makes more easy to support latest changes from it.
 - use of mappers from cassandra makes the implementation really simple.
 - Solution can scale up in the scenario of different amount of fields among derived tables.
+- Batch is possible and rollback in case that some statement fails.
+- No need to worry about how to map object to table.
 
 cons: 
 - No way to have prepared statements for this operations.
-- Batch? Rollback when one operation fails?
-- it is restricted to the annotation way, if you don't want to use annotation and do the mapping by your self then this is not the way.
 
 ## Option 2
 No use of Cassandra annotations. Single Pojo and have a mapping between fields and column names.

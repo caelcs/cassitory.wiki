@@ -13,7 +13,7 @@ For the master table will have this:
 @Table(table = "User")	
 public class User {
 	
-   PartitionKey
+   @PartitionKey
    @Column("user_id")
    private Long userId;
 

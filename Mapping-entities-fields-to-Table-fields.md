@@ -1,6 +1,6 @@
 # Mapping
 
-On the assumption that among the master and all the derived tables the fields stay the same there are these options.
+The library can be built on the assumption that all the derived tables will have the same fields and types than master table. Or support different version of the derived tables.
 
 ## Option 1:
 

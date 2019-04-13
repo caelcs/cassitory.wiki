@@ -1,5 +1,7 @@
 # Cassitory
 
+The library is intended to deal with all redundancy tables to support different criteria of data and because this table will contain same data than master table I would consider ok to have a single repo for all of them.
+
 Use javapoet and google auto service
 
 ## Option 1:

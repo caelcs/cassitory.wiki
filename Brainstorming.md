@@ -33,7 +33,7 @@ Pros:
 ```java
 Pojo pojo = new Pojo()
 
-@CassandraRepository
+@CassandraRepository(master=Pojo.class, derivedTables={PojoDerived1.class, PojoDrived2.class})
 class PojoRepository {
 
 }

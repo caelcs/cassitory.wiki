@@ -188,3 +188,62 @@ public interface Repository<UserDto> {
 ```
 
 This will generate save, delete and update methods using UserDto as parameter.
+
+The alternative is to move the mapping annotations to each cassandra entity and have only one annotation the the Dto with declares all the classes that you be persisted.
+
+```java
+@Table(keyspace = "ks", name = "users",
+       readConsistency = "QUORUM",
+       writeConsistency = "QUORUM",
+       caseSensitiveKeyspace = false,
+       caseSensitiveTable = false)
+public class User {
+    @PartitionKey
+    @Column(name = "user_id")
+    @Map(attribute="id")
+    private UUID userId;
+
+    @Column(name = "name")
+    @Map(attribute="name")
+    private String name;
+}
+
+
+@Table(keyspace = "ks", name = "users_by_name",
+       readConsistency = "QUORUM",
+       writeConsistency = "QUORUM",
+       caseSensitiveKeyspace = false,
+       caseSensitiveTable = false)
+public class UserByName {
+    @PartitionKey(0)
+    @Column(name = "user_id")
+    @Map(attribute="id")
+    private UUID userId;
+
+	@PartitionKey(1)
+    @Column(name = "full_name")
+    @Map(attribute="name")
+    private String fullName;
+
+    @Column(name = "creation_date")
+    @Map(attribute="creationDate")
+    private LocalDate creationDate;
+
+}
+
+
+@CassitoryEntity(mapTo={UserByName.class, User.class})
+class UserDto {
+	
+	private String id;
+	private LocalDate creationDate;
+	private String name;
+
+}
+
+
+@CassitoryRepository
+public interface Repository<UserDto> {
+	
+}
+```

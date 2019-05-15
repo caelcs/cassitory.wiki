@@ -258,7 +258,7 @@ Cons:
 
 - depends on reflexion to create the instances from the DTO.
 - **the DTO can be become heavy with redundant fields.**
-- **You have to use a DTO and then query the specific Cassandra Pojo to get the query back.**
+- **You have to use a DTO to persist and then to query you have to use specific Cassandra Pojo to get the result back.**
 - Annotation processing required to generate Repository methods.
 - Each cassandra pojo will contain Cassandra and cassitory annotations.
 - Refactoring DTO field name will require to rename it manually on each Cassandra entity to update the mapping.

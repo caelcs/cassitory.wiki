@@ -247,3 +247,17 @@ public interface Repository<UserDto> {
 	
 }
 ```
+Pros:
+
+- Allows to differ in the number of fields
+- Allows to transform data type by defining some sort of transformer.
+- Allows to remove a table in case of deprecation by just removing the annotation in the DTO.
+- It is readable and quite simple to implement and test.
+
+Cons:
+
+- depends on reflexion to create the instances from the DTO.
+- Annotation processing required to generate Repository methods.
+- Each cassandra pojo will contain Cassandra and cassitory annotations.
+- Refactoring DTO field name will require to rename it manually on each Cassandra entity to update the mapping.
+- No compilation error in case of misspelling.

@@ -128,7 +128,7 @@ class PojoRepository {
 
 ## Option 4:
 
-This option consist basically in having a common and generic data structure, no annotations or anything related to Cassandra, and the repo accept it and knows how to create the different version of Pojo's by register every Pojo and how to map from the generic structure to each specific one.
+This option consist basically in having a common and generic data structure that will be map to each specfic casandra pojo by using a repo accept it and knows how to create the different version of Pojo's.
 
 ```java
 @Table(keyspace = "ks", name = "users",
@@ -156,7 +156,7 @@ public class UserByName {
     @Column(name = "user_id")
     private UUID userId;
 
-	@PartitionKey(1)
+    @PartitionKey(1)
     @Column(name = "full_name")
     private String fullName;
 

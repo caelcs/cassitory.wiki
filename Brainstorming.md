@@ -92,7 +92,7 @@ class PojoRepository extends CassandraRepository<Pojo> {
 }
 ```
 
-and alternativily
+and alternativily V2
 
 ```java
 @CassandraRepository(type=Pojo.class)
@@ -251,7 +251,7 @@ Pros:
 
 - Allows to differ in the number of fields
 - Allows to transform data type by defining some sort of transformer.
-- Allows to remove a table in case of deprecation by just removing the annotation in the DTO.
+- Allows to remove a table in case of deprecation by just removing the annotation in the DTO (only on V2) for the first one it needs to remove each mapping and that could lead to runtime exception if there is a mistake.
 - It is readable and quite simple to implement and test.
 
 Cons:

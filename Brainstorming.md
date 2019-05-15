@@ -125,3 +125,66 @@ class PojoRepository {
     }
 }
 ```
+
+## Option 4:
+
+This option consist basically in having a common and generic data structure, no annotations or anything related to Cassandra, and the repo accept it and knows how to create the different version of Pojo's by register every Pojo and how to map from the generic structure to each specific one.
+
+```java
+@Table(keyspace = "ks", name = "users",
+       readConsistency = "QUORUM",
+       writeConsistency = "QUORUM",
+       caseSensitiveKeyspace = false,
+       caseSensitiveTable = false)
+public class User {
+    @PartitionKey
+    @Column(name = "user_id")
+    private UUID userId;
+
+    @Column(name = "name")
+    private String name;
+}
+
+
+@Table(keyspace = "ks", name = "users_by_name",
+       readConsistency = "QUORUM",
+       writeConsistency = "QUORUM",
+       caseSensitiveKeyspace = false,
+       caseSensitiveTable = false)
+public class UserByName {
+    @PartitionKey(0)
+    @Column(name = "user_id")
+    private UUID userId;
+
+	@PartitionKey(1)
+    @Column(name = "full_name")
+    private String fullName;
+
+    @Column(name = "creation_date")
+    private LocalDate creationDate;
+
+}
+
+
+class UserDto {
+	
+	@Map(classes={User.class, UserByName.class}, attribute="userId")
+	private String id;
+
+	@Map({classes=UserByName.class, attribute="creationDate"})
+	private LocalDate creationDate;
+
+	@Map({classes=User.class, attribute="name"})
+	@Map({classes=UserByName.class, attribute="full_name"})
+	private String name;
+
+}
+
+
+@CassitoryRepository
+public interface Repository<UserDto> {
+	
+}
+```
+
+This will generate save, delete and update methods using UserDto as parameter.

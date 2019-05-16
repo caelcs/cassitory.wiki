@@ -263,3 +263,61 @@ Cons:
 - Each cassandra pojo will contain Cassandra and cassitory annotations.
 - Refactoring DTO field name will require to rename it manually on each Cassandra entity to update the mapping.
 - No compilation error in case of misspelling.
+
+In addition to this option the generated code will looks like this
+
+```java
+Will generate the following class
+
+class UserDto {
+  
+  private String id;
+  private LocalDate creationDate;
+  private String name;
+
+  public UserByName createUserByName(){
+      return UserByName.construct.apply(this);
+  }
+
+  public User createUser(){
+      return User.construct.apply(this);
+  }
+
+}
+
+public class UserByName {
+
+    private UUID userId;
+    private String fullName;
+    private LocalDate creationDate;
+
+    UserByName(UserDto dto) {
+      this.userId = dto.getId();
+      this.creationDate = dto.getCreationDate();
+      this.fullName = dto.getName();
+    }
+
+    public static Function<UserDto, UserByName> construct = (UserDto dto) -> {
+      return new UserByName(dto);
+    }
+}
+
+
+public class UserDtoRepositoryImpl<UserDto> {
+
+  private MappingManager manager;
+
+  public UserDtoRepositoryImpl(MappingManager manager) {
+    this.manager = manager; 
+  }
+
+  public void save(UserDto userDto) {
+    UserByName userByName = userDto.createUserByName();
+    User user = userDto.createUser();
+    //mapper.save(user);
+    //mapper.save(user);
+
+  }
+
+}
+```

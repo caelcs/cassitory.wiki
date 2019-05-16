@@ -297,13 +297,15 @@ Pros:
 
 - Allows to differ in the number of fields
 - Allows to transform data type by defining some sort of transformer.
-- Allows to remove a table in case of deprecation by just removing the annotation in the DTO (only on V2) for the first one it needs to remove each mapping and that could lead to runtime exception if there is a mistake.
+- Allows to remove a table in case of deprecation by just removing the annotation in the DTO.
 - It is readable and quite simple to implement and test.
 
 Cons:
 
 - depends on reflexion to create the instances from the DTO.
 - **the DTO can be become heavy with redundant fields.**
+- Version 1 the Cassandra Pojo needs to have a constructor with all the arguments.
+- Version 2 the Cassandra Pojo needs to have a private constructor accepting the DTO.
 - **You have to use a DTO to persist and then to query you have to use specific Cassandra Pojo to get the result back.**
 - Annotation processing required to generate Repository methods.
 - Each cassandra pojo will contain Cassandra and cassitory annotations.

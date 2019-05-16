@@ -264,11 +264,9 @@ Cons:
 - Refactoring DTO field name will require to rename it manually on each Cassandra entity to update the mapping.
 - No compilation error in case of misspelling.
 
-In addition to this option the generated code will looks like this
+In addition to this option the last version might generate the following code:
 
 ```java
-Will generate the following class
-
 class UserDto {
   
   private String id;

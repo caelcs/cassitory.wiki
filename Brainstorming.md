@@ -4,7 +4,7 @@ The library is intended to deal with all redundancy tables to support different 
 
 Use javapoet and google auto service
 
-## Option 1:
+## ~~Option 1:~~
 
 ```java
 Pojo pojo = new Pojo()
@@ -28,7 +28,7 @@ Cons:
 Pros:
 - Readability?
 
-## Option 2:
+## ~~Option 2:~~
 
 ```java
 Pojo pojo = new Pojo()
@@ -79,7 +79,7 @@ Pros:
 - Easy to extend by adding more methods to the class and it can use a wrapper around the Cassandra session to ensure that it always goes to all tables the changes.
 - Pass config of the repo using annotation or constructor in order to define the master and derived tables and any other config.
 
-## Option 3:
+## ~~Option 3:~~
 
 We provide a class that has all the common functionality already implemented and the repo just extends from it.
 The common class will enfore to override the constructor passing through the cassandra session and the table config (Master and derived table names).
@@ -130,7 +130,7 @@ class PojoRepository {
 
 This option consist basically in having a common and generic data structure that will be map to each specfic casandra pojo by using a repo accept it and knows how to create the different version of Pojo's.
 
-```java
+~~```java
 @Table(keyspace = "ks", name = "users",
        readConsistency = "QUORUM",
        writeConsistency = "QUORUM",
@@ -185,7 +185,7 @@ class UserDto {
 public interface Repository<UserDto> {
 	
 }
-```
+```~~
 
 This will generate save, delete and update methods using UserDto as parameter.
 
@@ -220,7 +220,7 @@ public class UserByName {
     @Map(attribute="id")
     private UUID userId;
 
-	@PartitionKey(1)
+    @PartitionKey(1)
     @Column(name = "full_name")
     @Map(attribute="name")
     private String fullName;

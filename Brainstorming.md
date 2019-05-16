@@ -130,7 +130,7 @@ class PojoRepository {
 
 This option consist basically in having a common and generic data structure that will be map to each specfic casandra pojo by using a repo accept it and knows how to create the different version of Pojo's.
 
-~~```java
+```java
 @Table(keyspace = "ks", name = "users",
        readConsistency = "QUORUM",
        writeConsistency = "QUORUM",
@@ -143,6 +143,11 @@ public class User {
 
     @Column(name = "name")
     private String name;
+
+    public User(UUID userId, String name) {
+      this.userId = userId;
+      this.name = name;
+    }
 }
 
 
@@ -163,9 +168,15 @@ public class UserByName {
     @Column(name = "creation_date")
     private LocalDate creationDate;
 
+    public User(UUID userId, String fullName, LocalDate creationDate) {
+      this.userId = userId;
+      this.fullName = fullName;
+      this.creationDate = creationDate;
+    }
 }
 
 
+@CassitoryEntity(mapTo={UserByName.class, User.class})
 class UserDto {
 	
 	@Map(classes={User.class, UserByName.class}, attribute="userId")
@@ -180,14 +191,49 @@ class UserDto {
 
 }
 
-
-@CassitoryRepository
-public interface Repository<UserDto> {
+@CassitoryRepository(UserDto.class)
+public class Repository {
 	
 }
-```~~
+```
 
-This will generate save, delete and update methods using UserDto as parameter.
+This will generate:
+
+```java
+class UserDto {
+  
+  private String id;
+  private LocalDate creationDate;
+  private String name;
+
+  public UserByName createUserByName(){
+      return UserByName(this.id, this.name, this.creationDate);
+  }
+
+  public User createUser(){
+      return User(this.id, this.name);
+  }
+
+}
+
+public class UserDtoRepositoryImpl<UserDto> {
+
+  private MappingManager manager;
+
+  public UserDtoRepositoryImpl(MappingManager manager) {
+    this.manager = manager; 
+  }
+
+  public void save(UserDto userDto) {
+    UserByName userByName = userDto.createUserByName();
+    User user = userDto.createUser();
+    //mapper.save(user);
+    //mapper.save(user);
+
+  }
+
+}
+```
 
 The alternative is to move the mapping annotations to each cassandra entity and have only one annotation the the Dto with declares all the classes that you be persisted.
 

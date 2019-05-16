@@ -67,11 +67,12 @@ class UserDto {
 	private String name;
 
 }
-
+```
 ## Step 3
 Define a class that will act like a Repository and will encapsulate all the write operations.
 You have to annotate it defining the Dto class as parameter.
 
+```java
 @CassitoryRepository(UserDto.class)
 public class Repository {
 	

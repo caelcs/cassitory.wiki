@@ -74,7 +74,7 @@ You have to annotate it defining the Dto class as parameter.
 
 ```java
 @CassitoryRepository(UserDto.class)
-public class Repository {
+public interface Repository {
 	
 }
 ```
@@ -82,29 +82,21 @@ public class Repository {
 Because the library will use annotation processing it will generate the code necessary to write in a consistent way across all the cassandra tables. Providing a way to rollback in case of failure.
 
 The library will have to generate the following code:
-This will generate:
+This will generate a class factory to build all the Entities:
 
 ```java
-class UserDto {
+class UserDtoCreators {
+
+  private UserDto userDto;
   
-  private String id;
-  private LocalDate creationDate;
-  private String name;
+  public UserDtoCreators(UserDto userDto) {
+    this.userDto = userDto;
+  }
+  private Supplier<UserByName> creator1 = () -> UserByName::new(userDto.id, userDto.name, userDto.creationDate);
 
-  private transient Supplier<UserByName> creator1 = () -> UserByName::new(id, name, creationDate);
-
-  private transient Supplier<User> creator2 = () -> User::new(id, name);
+  private Supplier<User> creator2 = () -> User::new(userDto.id, userDto.name);
 
   public List<Supplier<?>> creators = ImmutableList.of(creator1, creator2)
-
-  //public UserByName createUserByName(){
-  //    return new UserByName(this.id, this.name, this.creationDate);
-  //}
-
-  //public User createUser(){
-  //    return new User(this.id, this.name);
-  //}
-
 }
 
 public class Repository extends BaseRepository<UserDto> {

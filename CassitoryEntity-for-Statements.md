@@ -75,6 +75,10 @@ class BaseStatementRepository implements Repository<User> {
      enum Operation {
         SAVE, DELETE;
      } 
+
+     
 }
 ```
+
+whoever there is a mapping problem at binding level. how to tell the parameters that needs to be pass per query.
 

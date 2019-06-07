@@ -21,7 +21,7 @@ Also at the mapping level it will be necessary to tell which fields are PK so Ca
 @Mapping(table="users", field="name", pk=true)
 private String name;
 ```
-Aming to have something like this. it could be generalise better in order to generate less coding.
+Aming to have something like this. it could be generalise in order to generate less code.
 
 ```java
 

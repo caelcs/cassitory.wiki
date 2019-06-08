@@ -24,103 +24,71 @@ private String name;
 Aming to have something like this. it could be generalise in order to generate less code.
 
 ```java
-
 package uk.co.caeldev.cassitory.statements;
 
-import com.datastax.driver.core.*;
+import com.datastax.driver.core.Session;
 import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.Lists;
-import uk.co.caeldev.cassitory.base.Repository;
 import uk.co.caeldev.cassitory.pojos.User;
+import uk.co.caeldev.cassitory.statements.repositories.BaseRepository;
 
-import java.util.List;
 import java.util.Map;
-import java.util.stream.Collectors;
 
-public class UserBaseStatementRepository implements Repository<User> {
+public class UserBaseStatementRepository extends BaseRepository<User> {
 
-    private final Session session;
-    private final Map<Operation, List<PreparedStatement>> statements;
 
     public UserBaseStatementRepository(Session session) {
-        this.session = session;
-        this.statements = ImmutableMap.of(Operation.SAVE, initSaveStatements(),
-                Operation.DELETE, initDeleteStatements());
-    }
-
-    private List<PreparedStatement> initSaveStatements() {
-        return new UserQueriesCreator().saveQueries.stream()
-                .map(it -> session.prepare(it))
-                .collect(Collectors.toList());
-    }
-
-    private List<PreparedStatement> initDeleteStatements() {
-        return new UserQueriesCreator().deleteQueries.stream()
-                .map(it -> session.prepare(it))
-                .collect(Collectors.toList());
+        super(session);
     }
 
     @Override
-    public ResultSet save(User dtoEntity) {
-        UserParametersCreator userParametersCreator = new UserParametersCreator(dtoEntity);
-
-        BatchStatement batchStatement = new BatchStatement();
-
-        List<BoundStatement> boundStatements = statements.get(Operation.SAVE).stream().map(it ->
-                it.bind(userParametersCreator.saveParameters)).collect(Collectors.toList());
-
-        batchStatement.addAll(boundStatements);
-
-        return session.execute(batchStatement);
-    }
-
-    @Override
-    public ResultSet delete(User dtoEntity) {
+    protected Map<String, String> getSaveQueries() {
         return null;
     }
 
     @Override
-    public ResultSetFuture saveAsync(User dtoEntity) {
+    protected Map<String, String> getDeleteQueries() {
         return null;
     }
 
     @Override
-    public ResultSetFuture deleteAsync(User dtoEntity) {
+    protected Map<String, Object[]> getSaveParameters(User entity) {
         return null;
     }
 
-    enum Operation {
-        SAVE, DELETE;
+    @Override
+    protected Map<String, Object[]> getDeleteParameters(User entity) {
+        return null;
     }
+
 
     class UserParametersCreator {
 
         private final User user;
 
-        public Object[] saveParameters = createSaveParameters();
-
-        public Object[] deleteParameters = createDeleteParameters();
-
         public UserParametersCreator(User user) {
             this.user = user;
         }
 
-        private Object[] createDeleteParameters() {
-            return Lists.newArrayList(user.getName()).toArray();
+        private Map<String, Object[]> createDeleteParameters() {
+            return ImmutableMap.of("table1", Lists.newArrayList(user.getName()).toArray(),
+                    "table2", Lists.newArrayList(user.getName()).toArray());
         }
 
-        private Object[] createSaveParameters() {
-            return Lists.newArrayList(user.getName()).toArray();
+        private Map<String, Object[]> createSaveParameters() {
+            return ImmutableMap.of("table1", Lists.newArrayList(user.getName()).toArray(),
+                    "table2", Lists.newArrayList(user.getName()).toArray());
         }
     }
 
     class UserQueriesCreator {
 
-        public List<String> saveQueries = Lists.newArrayList("query1", "query2");
+        public Map<String, String> saveQueries = ImmutableMap.of("table1", "query1", "table2", "query2");
 
-        public List<String> deleteQueries = Lists.newArrayList("query3", "query4");
+        public Map<String, String> deleteQueries = ImmutableMap.of("table1", "query1", "table2", "query2");
 
     }
 }
-
 ```
+
+Also a good thing to have is a validation against cassandra about the PK.

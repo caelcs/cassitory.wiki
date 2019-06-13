@@ -92,3 +92,17 @@ public class UserBaseStatementRepository extends BaseRepository<User> {
 ```
 
 Also a good thing to have is a validation against cassandra about the PK.
+
+
+```plantuml
+@startuml
+Generator -> classAnnotated: Get all Mappings annotations.
+classAnnotated --> Generator: List of annotation metadata.
+Generator -> classAnnotated: Get all the Mapping annotations.
+Generator -> Generator: consolidate both results.
+Generator -> Generator: extract all the information grouping by field.
+Generator -> Generator: build a list of elements eg. entity.get<field>
+Generator -> Generator: add to the map.
+Generator -> Generator: generate string and pass to the statement spec.
+@enduml
+```

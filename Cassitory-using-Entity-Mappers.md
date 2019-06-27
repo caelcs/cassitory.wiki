@@ -63,10 +63,8 @@ Cassitory works by using the DTO as placeholder for the data that you want to pe
 
 You will have to use this annotations:
 
-```
-uk.co.caeldev.cassitory.entities.CassitoryEntity
-uk.co.caeldev.cassitory.entities.Mapping
-```
+- ```uk.co.caeldev.cassitory.entities.CassitoryEntity```
+- ```uk.co.caeldev.cassitory.entities.Mapping```
 
 Following the eg. above this would looks like this.
 

@@ -60,6 +60,14 @@ Also all the getters and setters. I have some ideas to support more things but f
 ### Step 2: Create your DTO.
 
 Cassitory works by using the DTO as placeholder for the data that you want to persist and it will hold how to map to the Cassandra entities.
+
+You will have to use this annotations:
+
+```
+uk.co.caeldev.cassitory.entities.CassitoryEntity
+uk.co.caeldev.cassitory.entities.Mapping
+```
+
 Following the eg. above this would looks like this.
 
 ```java

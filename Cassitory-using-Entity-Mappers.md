@@ -103,4 +103,61 @@ UserDtoBaseRespository repository = new UserDtoBaseRespository(mappingManager);
 
 ```
 
+### Annotations spec
+
+NOTE: you can define the destinationPackage field in CassandraEntity where you want to generate all the classes.
+
+### @CassitoryEntity
+Use this annotation to generate the a repository using Mapper Manager and Cassandra entities.
+
+```java
+@CassitoryEntity(target={User.class})
+class UserDto
+```
+
+There are few optional parameters like:
+
+**destinationPackage:** where all the generated code will be using. By default is the the same package than the annotated class.
+```java
+@CassitoryEntity(target={User.class}, destinationPackage="company.repositories")
+class UserDto
+```
+
+**consistencyLevel:** set the consistency level for all the write operations whithin the repository. By default is QUORUM. 
+```java
+@CassitoryEntity(target={User.class}, consistencyLevel=ConsistencyLevel.ONE)
+class UserDto
+```
+
+**tracing:** enable tracing option for all the write operations whithin the repository. By default is false. 
+```java
+@CassitoryEntity(target={User.class}, tracing=true)
+class UserDto
+```
+
+### @Mapping
+Use this annotation to describe how to map a field in your Dto to the different Cassandra entities.
+As you can see there are a few ways to use Mapping annotation:
+
+```java
+//Map the field to the classes User and Username and populate in //each of them the field name.
+@Mapping(target={User.class, UserByName.class}, field="name")
+private String name;
+
+//Because the field name in this entity is the same than the ones in //the Cassandra entities you can omit the field value.
+@Mapping(target={User.class, UserByName.class})
+private String name;
+
+//In the case where you have different field names in your Cassandra //entities you can do this
+@Mapping(target={User.class}, field="name" )
+@Mapping(target={UserByName.class}, field="fullname")
+private String name;
+
+//And last, you can combine both approaches
+@Mapping(target={User.class}, field="name" )
+@Mapping(target={UserByName.class, UserByAge.class}, field="fullname")
+private String name;
+
+```
+
  

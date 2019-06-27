@@ -4,5 +4,95 @@ If you are thinking or already using Cassandra annotations in your pojos and the
 
 Cassitory gives you a way to generate your Repository reusing your Cassandra entities.
 
- 
+## Steps to use the library
+Cassitory is quite simple to use just following the steps and it will give you a Repository for your DTO ready to use in your application.
 
+### Step 1: Create your Cassandra entities
+First you create your Cassandra Entities mapping to your tables as you would do it normally.
+Eg. asumming that you have two tables, users and users_by_name. This would it mean two Cassandra entities more like this:
+
+```java
+@Table(keyspace = "ks", name = "users",
+       readConsistency = "QUORUM",
+       writeConsistency = "QUORUM",
+       caseSensitiveKeyspace = false,
+       caseSensitiveTable = false)
+public class User {
+    @PartitionKey
+    @Column(name = "user_id")
+    private UUID userId;
+
+    @Column(name = "name")
+    private String name;
+    
+    @Column(name = "street")
+    private String street;
+
+    //WITH THE SETTERS AND GETTERS
+}
+
+@Table(keyspace = "ks", name = "users_by_name",
+       readConsistency = "QUORUM",
+       writeConsistency = "QUORUM",
+       caseSensitiveKeyspace = false,
+       caseSensitiveTable = false)
+public class UserByName {
+    @PartitionKey(0)
+    @Column(name = "user_id")
+    private UUID userId;
+
+    @PartitionKey(1)
+    @Column(name = "full_name")
+    private String name;
+
+    @Column(name = "creation_date")
+    private LocalDate creationDate;
+    
+    @Column(name = "address")
+    private String address;
+
+    //WITH THE SETTERS AND GETTERS
+}
+```
+NOTE: for version 1, there a convention that, let say that your main table is USERS, and USERS_BY_NAME is derived the beans needs to have the same name of fields.
+Also all the getters and setters. I have some ideas to support more things but for version 1 it will be like this.
+
+### Step 2: Create your DTO.
+
+Cassitory works by using the DTO as placeholder for the data that you want to persist and it will hold how to map to the Cassandra entities.
+Following the eg. above this would looks like this.
+
+```java
+@CassitoryEntity(target={UserByName.class, User.class})
+class UserDto {
+	
+	@Mapping(target={User.class, UserByName.class}, field="userId")
+	private String id;
+
+	@Mapping(target={UserByName.class}, field="creationDate")
+	private LocalDate creationDate;
+
+	@Mapping(target={User.class, UserByName.class})
+	private String name;
+	
+	@Mapping(target={User.class}, field="street")
+	@Mapping(target={UserByName.class}, field="address")
+	private String address;
+
+    // GENERATE ALL THE GETTERS AND SETTERS
+}
+```
+
+### Finally
+
+After you annotate your classes Cassitory will generate a Base Repository class per class annotated.
+the convention will be, for instance if your DTO class is UserDto... you will be able to find UserDtoBaseRespository.
+
+```java
+MappingManager mappingManager;
+
+UserDtoBaseRespository repository = new UserDtoBaseRespository(mappingManager);
+
+```
+
+ 

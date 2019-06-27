@@ -6,10 +6,8 @@ If your project is not using Mappers and you just have the prepared statements t
 
 Create your DTO and annotate it with the following Cassitory annotations:
 
-```
-uk.co.caeldev.cassitory.statements.CassitoryEntity
-uk.co.caeldev.cassitory.statements.Mapping
-```
+- ```uk.co.caeldev.cassitory.statements.CassitoryEntity```
+- ```uk.co.caeldev.cassitory.statements.Mapping```
 
 eg:
 

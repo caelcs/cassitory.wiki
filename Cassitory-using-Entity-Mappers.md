@@ -7,6 +7,9 @@ Cassitory gives you a way to generate your Repository reusing your Cassandra ent
 ## Steps to use the library
 Cassitory is quite simple to use just following the steps and it will give you a Repository for your DTO ready to use in your application.
 
+Add this dependency yo your grade.build
+```annotationProcessor 'uk.co.caeldev:cassitory:0.2.1'```
+
 ### Step 1: Create your Cassandra entities
 First you create your Cassandra Entities mapping to your tables as you would do it normally.
 Eg. asumming that you have two tables, users and users_by_name. This would it mean two Cassandra entities more like this:

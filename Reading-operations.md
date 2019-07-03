@@ -42,13 +42,8 @@ public class UserDtoStatementBaseStatementRepository extends BaseRepository<User
         return userDtoStatementParametersCreator.createDeleteParameters();
     }
 
-    @Override
-    protected Map<String, Object[]> getSelectParameters(UserDtoStatement entity) {
-        UserDtoStatementParametersCreator userDtoStatementParametersCreator = new UserDtoStatementParametersCreator(entity);
-        return userDtoStatementParametersCreator.createSelectParameters();
-    }
-
-    public List<UserDto> get(QUERIES queryName) {
+    public List<UserDto> get(QUERIES queryName, Object ... params) {
+      // Get the query from QueriesCreator by queryName
       // Execute the query binding the parameters and get the resultset.
       // Map from resultset to an entity from String or have the capability to infer the type
     }

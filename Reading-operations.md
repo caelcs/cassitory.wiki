@@ -77,3 +77,4 @@ the method
 ```public List<UserDto> get(QUERIES queryName, Object... params)``` 
 
 is going to be moved to the base repository and exposed as public.
+Also for each query the base repo needs to create all the prepared statements.

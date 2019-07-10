@@ -11,7 +11,7 @@ import java.util.Map;
 
 public class UserDtoStatementBaseStatementRepository extends BaseRepository<UserDtoStatement> {
 
-    public UserDtoStatementBaseStatementRepository(Session session) {
+    public UserDtoStatementBaseStatementRepository(Session session, String preferredReadingTable) {
         super(session);
     }
 
@@ -47,6 +47,20 @@ public class UserDtoStatementBaseStatementRepository extends BaseRepository<User
       // Execute the query binding the parameters and get the resultset.
       // Map from resultset to an entity from String or have the capability to infer the type
     }
+
+    public List<UserDto> getAllUsers() {
+          //if the default table is users
+              //read from users table  
+          //else 
+              //read from users_by_name table
+    }
+
+    public List<UserDto> getAllUsersByName() {
+          //if the default table is users
+              //read from users table  
+          //else 
+              //read from users_by_name table
+    }
 }
 
 enum QUERIES {
@@ -54,10 +68,10 @@ enum QUERIES {
 }
 
 @CassitoryEntity(tables = {"users", "users_by_name"})
-@Query(name = "getAllUsers", query = "select * from users;")
-@Query(name = "getAllUsers", query = "select * from usersByName;")
-@Query(name = "getAllUsersByName", query = "select * from users;")
-@Query(name = "getAllUsersByName", query = "select * from usersByName;")
+@Query(name = "getAllUsers", query = "select * from users;", table="users")
+@Query(name = "getAllUsers", query = "select * from users_by_name;", table="users_by_name")
+@Query(name = "getAllUsersByName", query = "select * from users;", table="users")
+@Query(name = "getAllUsersByName", query = "select * from users_by_name;", table="users_by_name")
 public class UserDto {
 
     @Mapping(table = "users", field = "name",pk = true)

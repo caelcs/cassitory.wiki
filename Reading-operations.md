@@ -55,7 +55,9 @@ enum QUERIES {
 
 @CassitoryEntity(tables = {"users", "users_by_name"})
 @Query(name = "getAllUsers", query = "select * from users;")
-@Query(name = "getAllUsersByName", "select * from usersByName;")
+@Query(name = "getAllUsers", query = "select * from usersByName;")
+@Query(name = "getAllUsersByName", query = "select * from users;")
+@Query(name = "getAllUsersByName", query = "select * from usersByName;")
 public class UserDto {
 
     @Mapping(table = "users", field = "name",pk = true)
@@ -78,3 +80,5 @@ the method
 
 is going to be moved to the base repository and exposed as public.
 Also for each query the base repo needs to create all the prepared statements.
+
+The second thing to have in mind is the that as you can noticed there can be multiple queries associated to the same query name. This is because soon there will be an option to choose whether you want the data from one table or the other all driven by configuration of your app. So in this way you will have a capability of switching or reading from either both tables.

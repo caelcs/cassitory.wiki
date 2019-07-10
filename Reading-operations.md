@@ -70,8 +70,8 @@ enum QUERIES {
 @CassitoryEntity(tables = {"users", "users_by_name"})
 @Query(name = "getAllUsers", query = "select * from users;", table="users")
 @Query(name = "getAllUsers", query = "select * from users_by_name;", table="users_by_name")
-@Query(name = "getAllUsersByName", query = "select * from users;", table="users")
-@Query(name = "getAllUsersByName", query = "select * from users_by_name;", table="users_by_name")
+@Query(name = "getAllUsersByName", query = "select * from users where name = ?;", table="users")
+@Query(name = "getAllUsersByName", query = "select * from users_by_name where name = ?;", table="users_by_name")
 public class UserDto {
 
     @Mapping(table = "users", field = "name",pk = true)
